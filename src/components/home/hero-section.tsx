@@ -288,7 +288,7 @@ export function HeroSection() {
                   priority={idx === 0}
                   fetchPriority={idx === 0 ? "high" : "low"}
                   loading={idx === 0 ? "eager" : "lazy"}
-                  quality={idx === 0 ? 82 : 76}
+                  quality={idx === 0 ? 82 : 78}
                   sizes="(max-width: 1024px) 100vw, 68vw"
                   className="object-cover object-right rounded-2xl sm:rounded-3xl transition-transform duration-700 ease-out group-hover:scale-[1.02] pointer-events-none select-none"
                 />
@@ -304,7 +304,7 @@ export function HeroSection() {
                 />
 
                 {/* Live razor-sharp Bengali Campaign Copy Overlay */}
-                <div className="relative z-10 h-full flex flex-col justify-center px-4 sm:px-8 lg:px-10 xl:px-12 pb-6 sm:pb-8 max-w-[60%] sm:max-w-[56%] lg:max-w-[54%] pointer-events-none">
+                <div className="relative z-10 h-full flex flex-col justify-center pl-4 pr-3 sm:pl-[72px] sm:pr-8 lg:pl-[76px] xl:pl-20 pb-6 sm:pb-8 max-w-[60%] sm:max-w-[58%] lg:max-w-[56%] pointer-events-none">
                   {/* Offer / Purity Pill */}
                   <div className="inline-flex items-center gap-1 sm:gap-1.5 w-fit px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 backdrop-blur-sm border border-amber-300/35 text-amber-200 text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-3 shadow-xs">
                     <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" />
@@ -360,7 +360,7 @@ export function HeroSection() {
               prevSlide();
             }}
             aria-label="Previous Banner"
-            className="hidden sm:flex absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-emerald-600 text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all duration-200 active:scale-90 shadow-md cursor-pointer opacity-0 group-hover:opacity-100 hover:shadow-emerald-500/30 hover:border-emerald-400"
+            className="hidden sm:flex absolute left-3 sm:left-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-emerald-600 text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all duration-200 active:scale-90 shadow-md cursor-pointer opacity-0 group-hover:opacity-100 hover:shadow-emerald-500/30 hover:border-emerald-400"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
