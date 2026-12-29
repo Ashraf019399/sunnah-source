@@ -32,7 +32,7 @@ export function StickyMobileProductBar({
   const variantLabel = formatVariantWeightLabel(selectedVariant);
 
   return (
-    <div className="lg:hidden fixed bottom-0 inset-x-0 z-45 bg-white/95 backdrop-blur-md border-t border-stone-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-3.5 py-2.5 pb-[calc(env(safe-area-inset-bottom,0px)+8px)] font-bengali">
+    <div className="lg:hidden fixed bottom-0 inset-x-0 z-45 bg-white/95 backdrop-blur-md border-t border-stone-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-3.5 py-3 pb-[max(14px,calc(env(safe-area-inset-bottom,0px)+12px))] font-bengali">
       <div className="max-w-md mx-auto flex items-center justify-between gap-3">
         {/* Left Side: Variant & Dynamic Price */}
         <div className="flex flex-col min-w-0">
@@ -50,7 +50,7 @@ export function StickyMobileProductBar({
             )}
           </div>
           {hasDiscount && (
-            <span className="text-[10px] text-amber-800 font-bold leading-none mt-0.5">
+            <span className="text-[10.5px] text-amber-800 font-bold leading-tight mt-1">
               ৳{toBanglaDigits(Math.round(savings).toLocaleString("en-IN"))} সাশ্রয়!
             </span>
           )}

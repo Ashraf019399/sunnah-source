@@ -88,15 +88,15 @@ export function FeaturedCategoriesBubbleStrip() {
             prefetch={true}
             className="group flex flex-col items-center gap-1.5 shrink-0 w-[72px] sm:w-[80px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-2xl"
           >
-            {/* সফট এমারেল্ড সার্কুলার বাবল উইথ অথেনটিক প্রোডাক্ট ট্রান্সপারেন্ট মকআপ */}
-            <div className="relative w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full bg-brand-50/80 border border-brand-200/60 shadow-xs flex items-center justify-center p-2 group-hover:border-brand-600/60 group-hover:bg-brand-100/90 group-hover:scale-105 group-active:scale-95 transition-all duration-200">
+            {/* সফট এমারেল্ড সার্কুলার বাবল উইথ অথেনটিক প্রোডাক্ট মকআপ */}
+            <div className="relative w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full overflow-hidden bg-brand-50/80 border border-brand-200/60 shadow-xs flex items-center justify-center p-2 group-hover:border-brand-600/60 group-hover:bg-brand-100/90 group-hover:scale-105 group-active:scale-95 transition-all duration-200">
               <div className="relative w-full h-full">
                 <Image
                   src={cat.imageUrl}
                   alt={cat.nameBn}
                   fill
                   sizes="68px"
-                  className="object-contain drop-shadow-xs group-hover:scale-110 transition-transform duration-300 pointer-events-none select-none"
+                  className="object-contain mix-blend-multiply drop-shadow-xs group-hover:scale-110 transition-transform duration-300 pointer-events-none select-none"
                 />
               </div>
             </div>

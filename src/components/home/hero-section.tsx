@@ -210,7 +210,7 @@ export function HeroSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-5 items-stretch">
         {/* Left Column: Pure Graphic Main Carousel (Takes lg:col-span-8 - 67% width) */}
         <div
-          className="lg:col-span-8 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-md group h-[230px] xs:h-[260px] sm:h-[340px] md:h-[400px] lg:h-[430px] xl:h-[460px] select-none bg-stone-900 border border-charcoal-200/50 cursor-grab active:cursor-grabbing"
+          className="lg:col-span-8 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-md group aspect-[2/1] sm:aspect-[16/9] lg:aspect-auto lg:h-[430px] xl:h-[460px] select-none bg-stone-900 border border-charcoal-200/50 cursor-grab active:cursor-grabbing"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={handleMouseLeave}
           onMouseDown={handleMouseDown}
@@ -275,7 +275,7 @@ export function HeroSection() {
               prevSlide();
             }}
             aria-label="Previous Banner"
-            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-emerald-600 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 active:scale-90 shadow-md cursor-pointer opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:shadow-emerald-500/30 hover:border-emerald-400"
+            className="hidden sm:flex absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-emerald-600 text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all duration-200 active:scale-90 shadow-md cursor-pointer opacity-0 group-hover:opacity-100 hover:shadow-emerald-500/30 hover:border-emerald-400"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
@@ -288,7 +288,7 @@ export function HeroSection() {
               nextSlide();
             }}
             aria-label="Next Banner"
-            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-emerald-600 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 active:scale-90 shadow-md cursor-pointer opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:shadow-emerald-500/30 hover:border-emerald-400"
+            className="hidden sm:flex absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-emerald-600 text-white backdrop-blur-md border border-white/20 items-center justify-center transition-all duration-200 active:scale-90 shadow-md cursor-pointer opacity-0 group-hover:opacity-100 hover:shadow-emerald-500/30 hover:border-emerald-400"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>

@@ -129,7 +129,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               quality={78}
-              className="object-contain group-hover:scale-105 transition-transform duration-300"
+              className="object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-charcoal-400 text-xs">
@@ -170,7 +170,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
       </div>
 
       {/* Product Meta & Variant Selection - Flex Column with justify-between */}
-      <div className="p-3.5 sm:p-4 flex flex-col justify-between flex-1">
+      <div className="p-2.5 sm:p-3.5 lg:p-4 flex flex-col justify-between flex-1">
         <div className="space-y-1.5">
           <h3 className="line-clamp-2 min-h-[2.5rem] sm:min-h-[2.75rem] font-bengali font-bold text-stone-900 leading-snug text-xs sm:text-sm">
             <Link
@@ -218,38 +218,38 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
 
         {/* Bottom Pinned Area: Pricing & Stock Baseline Row + Action Buttons */}
         <div className="mt-auto pt-3 space-y-2.5">
-          {/* Price & Stock row: Always aligned to the baseline */}
-          <div className="flex items-baseline justify-between mt-auto pt-2 border-t border-stone-200/80 gap-2">
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-sans tabular-nums font-bold text-brand-700 text-base sm:text-lg">
+          {/* Price & Stock row: Always aligned & wraps cleanly on narrow mobile cards */}
+          <div className="flex flex-wrap items-center justify-between mt-auto pt-2 border-t border-stone-200/80 gap-x-1.5 gap-y-1">
+            <div className="flex items-baseline flex-wrap gap-1 min-w-0">
+              <span className="font-sans tabular-nums font-bold text-brand-700 text-sm sm:text-base lg:text-lg leading-tight">
                 {formatBDT(currentPrice)}
               </span>
               {hasDiscount && (
-                <span className="font-sans tabular-nums text-[11px] text-stone-400 line-through">
+                <span className="font-sans tabular-nums text-[10.5px] sm:text-[11px] text-stone-400 line-through leading-tight">
                   {formatBDT(regularPrice)}
                 </span>
               )}
             </div>
             {isOutOfStock ? (
-              <span className="text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500 border border-stone-200 shrink-0">
+              <span className="text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500 border border-stone-200 shrink-0 whitespace-nowrap leading-tight">
                 Out of Stock
               </span>
             ) : (
-              <span className="text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0">
+              <span className="text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 shrink-0 whitespace-nowrap leading-tight">
                 In Stock
               </span>
             )}
           </div>
 
-          {/* Action Buttons row: Pinned to the bottom across all cards in the grid row so buttons never stagger up and down */}
-          <div className="grid grid-cols-2 gap-1.5 sm:gap-2 font-bengali">
+          {/* Action Buttons row: Icon-only Cart + full Buy Now on mobile; crisp full labels on desktop */}
+          <div className="grid grid-cols-[42px_1fr] sm:grid-cols-2 gap-1.5 sm:gap-2 font-bengali">
             {/* Button 1: Add to Cart */}
             <button
               type="button"
               onClick={handleAddToCart}
               disabled={isOutOfStock}
               className={cn(
-                "h-11 flex items-center justify-center gap-1 sm:gap-1.5 px-2 rounded-xl text-[11px] sm:text-xs font-semibold font-sans transition-all duration-200",
+                "h-11 flex items-center justify-center gap-1 sm:gap-1.5 px-0 sm:px-2 rounded-xl text-[11px] sm:text-xs font-semibold font-sans transition-all duration-200",
                 isOutOfStock
                   ? "bg-stone-100 text-stone-400 border border-stone-200 cursor-not-allowed"
                   : "bg-white text-emerald-800 border border-emerald-700/80 hover:bg-emerald-800 hover:text-white hover:border-emerald-800 shadow-xs hover:shadow-sm active:scale-95 cursor-pointer"
@@ -257,8 +257,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
               aria-label={isOutOfStock ? "পণ্যটি স্টকে নেই" : `${product.titleBn} Add to Cart`}
               title={isOutOfStock ? "স্টক শেষ" : "Add to Cart"}
             >
-              <ShoppingCart className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">Add to Cart</span>
+              <ShoppingCart className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <span className="hidden sm:inline xl:hidden whitespace-nowrap">Add Cart</span>
+              <span className="hidden xl:inline whitespace-nowrap">Add to Cart</span>
             </button>
 
             {/* Button 2: Buy Now */}
@@ -276,7 +277,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
               title={isOutOfStock ? "স্টক শেষ" : "Buy Now"}
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">Buy Now</span>
+              <span className="whitespace-nowrap">Buy Now</span>
             </button>
           </div>
         </div>

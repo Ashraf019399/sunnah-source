@@ -177,7 +177,7 @@ export default function HomePage() {
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3.5 sm:gap-4 lg:gap-5">
             {CATEGORIES_DATA.map((cat) => {
               const imageSrc = getCategoryDisplayImage(cat.slug, cat.imageUrl);
 
