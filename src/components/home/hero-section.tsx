@@ -3,39 +3,69 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Sparkles } from "lucide-react";
 
 interface BannerSlide {
   id: string;
   image: string;
   alt: string;
   link: string;
+  badge: string;
+  titleLine1: string;
+  titleHighlight: string;
+  subtitle: string;
+  ctaLabel: string;
+  trustLine: string;
 }
 
 export const MAIN_BANNERS: BannerSlide[] = [
   {
     id: "honey",
     image: "/images/banners/banner-nature-honey.jpg",
-    alt: "প্রকৃতির খাঁটি উপহার — সুন্নাহ সোর্স কাঁচা মধু",
+    alt: "প্রকৃতির খাঁটি উপহার — সুন্নাহ সোর্স সুন্দরবনের কাঁচা মধু",
     link: "/category/honey",
+    badge: "১০০% খাঁটি ও প্রাকৃতিক",
+    titleLine1: "প্রকৃতির",
+    titleHighlight: "খাঁটি উপহার",
+    subtitle: "সুন্দরবনের চাকের অপরিশোধিত কাঁচা মধু — সরাসরি আপনার ঘরে",
+    ctaLabel: "এখনই অর্ডার করুন",
+    trustLine: "ল্যাব টেস্টেড • সারা দেশে ক্যাশ অন ডেলিভারি",
   },
   {
     id: "ghee-oil",
     image: "/images/banners/banner-ghee-oil.jpg",
-    alt: "ঐতিহ্যবাহী বিলোনা গাওয়া ঘি ও কাঠের ঘানি ভাঙা সরিষার তেল - Bilona Cow Ghee & Cold-Pressed Mustard Oil",
+    alt: "ঐতিহ্যবাহী বিলোনা গাওয়া ঘি ও কাঠের ঘানি ভাঙা সরিষার তেল",
     link: "/category/ghee-oil",
+    badge: "প্রথাগত বিলোনা ও কাঠের ঘানি",
+    titleLine1: "খাঁটি গাওয়া ঘি ও",
+    titleHighlight: "সরিষার তেল",
+    subtitle: "অকৃত্রিম সুবাস, দানাদার মান ও নির্ভেজাল ঘরোয়া পুষ্টি",
+    ctaLabel: "কালেকশন দেখুন",
+    trustLine: "কোনো প্রিজারভেটিভ নেই • খাঁটি ঘরোয়া স্বাদ",
   },
   {
     id: "ajwa-dates",
     image: "/images/banners/banner-ajwa-dates.jpg",
-    alt: "মদিনার প্রিমিয়াম ভিআইপি আজওয়া খেজুর - Premium Madinah VIP Ajwa Dates",
+    alt: "মদিনার প্রিমিয়াম ভিআইপি আজওয়া খেজুর",
     link: "/category/dates",
+    badge: "মদিনার ভিআইপি কালেকশন",
+    titleLine1: "মদিনার প্রিমিয়াম",
+    titleHighlight: "আজওয়া খেজুর",
+    subtitle: "তাজা, নরম ও পুষ্টিগুণে ভরপুর খাঁটি খেজুর — সরাসরি আপনার টেবিলে",
+    ctaLabel: "আজওয়া দেখুন",
+    trustLine: "প্রিমিয়াম গ্রেড • হ্যান্ড-পিকড কোয়ালিটি",
   },
   {
     id: "combo-pack",
     image: "/images/banners/banner-combo-pack.jpg",
-    alt: "সুন্নাহ স্পেশাল হেলথ কম্বো প্যাক - Sunnah Special Health Booster Combo Package",
+    alt: "সুন্নাহ স্পেশাল হেলথ কম্বো প্যাক",
     link: "/combos",
+    badge: "বিশেষ কম্বো • সাশ্রয়ী অফার",
+    titleLine1: "সুন্নাহ স্পেশাল",
+    titleHighlight: "হেলথ কম্বো",
+    subtitle: "কাঁচা মধু, গাওয়া ঘি ও আজওয়া খেজুর — পরিবারের প্রতিদিনে খাঁটি শক্তি",
+    ctaLabel: "কম্বো অর্ডার করুন",
+    trustLine: "২,০০০+ টাকার অর্ডারে ফ্রি ডেলিভারি",
   },
 ];
 
@@ -210,7 +240,7 @@ export function HeroSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-5 items-stretch">
         {/* Left Column: Pure Graphic Main Carousel (Takes lg:col-span-8 - 67% width) */}
         <div
-          className="lg:col-span-8 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-md group aspect-[2/1] sm:aspect-[16/9] lg:aspect-auto lg:h-[430px] xl:h-[460px] select-none bg-stone-900 border border-charcoal-200/50 cursor-grab active:cursor-grabbing"
+          className="lg:col-span-8 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-card group aspect-[16/9] lg:aspect-auto lg:h-[430px] xl:h-[460px] select-none bg-brand-950 border border-brand-800/30 cursor-grab active:cursor-grabbing"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={handleMouseLeave}
           onMouseDown={handleMouseDown}
@@ -258,10 +288,65 @@ export function HeroSection() {
                   priority={idx === 0}
                   fetchPriority={idx === 0 ? "high" : "low"}
                   loading={idx === 0 ? "eager" : "lazy"}
-                  quality={idx === 0 ? 80 : 75}
+                  quality={idx === 0 ? 82 : 76}
                   sizes="(max-width: 1024px) 100vw, 68vw"
-                  className="object-cover rounded-2xl sm:rounded-3xl transition-transform duration-500 ease-out hover:scale-[1.01] pointer-events-none select-none"
+                  className="object-cover object-right rounded-2xl sm:rounded-3xl transition-transform duration-700 ease-out group-hover:scale-[1.02] pointer-events-none select-none"
                 />
+
+                {/* Smooth editorial emerald scrim & warm amber glow for AAA headline contrast */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-r from-[#061A0E]/90 via-[#0A2916]/65 via-[48%] to-transparent pointer-events-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"
+                />
+
+                {/* Live razor-sharp Bengali Campaign Copy Overlay */}
+                <div className="relative z-10 h-full flex flex-col justify-center px-4 sm:px-8 lg:px-10 xl:px-12 pb-6 sm:pb-8 max-w-[60%] sm:max-w-[56%] lg:max-w-[54%] pointer-events-none">
+                  {/* Offer / Purity Pill */}
+                  <div className="inline-flex items-center gap-1 sm:gap-1.5 w-fit px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 backdrop-blur-sm border border-amber-300/35 text-amber-200 text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-3 shadow-xs">
+                    <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" />
+                    <span className="leading-tight whitespace-nowrap">{slide.badge}</span>
+                  </div>
+
+                  {/* Campaign Headline (Semantic H1 on primary hero slide) */}
+                  {idx === 0 ? (
+                    <h1 className="font-hind font-bold tracking-normal text-white text-[19px] xs:text-2xl sm:text-4xl lg:text-[40px] xl:text-[46px] leading-[1.3] sm:leading-[1.28] drop-shadow-sm">
+                      <span className="block">{slide.titleLine1}</span>
+                      <span className="block pb-0.5 bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-300 bg-clip-text text-transparent">
+                        {slide.titleHighlight}
+                      </span>
+                    </h1>
+                  ) : (
+                    <h2 className="font-hind font-bold tracking-normal text-white text-[17px] xs:text-2xl sm:text-3xl lg:text-[36px] xl:text-[42px] leading-[1.3] sm:leading-[1.28] drop-shadow-sm">
+                      <span className="block">{slide.titleLine1}</span>
+                      <span className="block pb-0.5 bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-300 bg-clip-text text-transparent">
+                        {slide.titleHighlight}
+                      </span>
+                    </h2>
+                  )}
+
+                  {/* Supporting Copy */}
+                  <p className="hidden sm:block mt-2.5 sm:mt-3 text-xs sm:text-sm lg:text-[15px] text-emerald-50/90 font-normal leading-relaxed max-w-sm">
+                    {slide.subtitle}
+                  </p>
+
+                  {/* High-Contrast CTA Pill Button */}
+                  <div className="mt-2.5 sm:mt-5 flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 h-8 sm:h-11 lg:h-12 rounded-full bg-gradient-to-r from-amber-400 via-[#F59E0B] to-accent-amber text-brand-950 font-extrabold text-[11px] sm:text-sm shadow-lg shadow-amber-500/25 group-hover:shadow-amber-400/40 transition-all whitespace-nowrap">
+                      <span>{slide.ctaLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+
+                  {/* Subtle Trust Micro-line (Tablet & Desktop) */}
+                  <div className="hidden md:flex items-center gap-1.5 mt-3.5 text-[11px] lg:text-xs text-emerald-100/80 font-medium">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                    <span>{slide.trustLine}</span>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
