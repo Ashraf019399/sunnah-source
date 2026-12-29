@@ -41,14 +41,11 @@ export function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp-এ সরাসরি মেসেজ দিন"
-        className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center group relative cursor-pointer"
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-lg shadow-emerald-900/20 hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center group relative cursor-pointer"
       >
-        {/* Gentle pulse wave effect */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366]/30 animate-ping pointer-events-none" />
-
         {/* Official WhatsApp SVG Icon */}
         <svg
-          className="w-7 h-7 fill-white transition-transform group-hover:scale-110"
+          className="w-6 h-6 sm:w-7 sm:h-7 fill-white transition-transform group-hover:scale-110"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"

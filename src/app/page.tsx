@@ -44,6 +44,8 @@ export default function HomePage() {
       });
     }
   }
+  const bestSellerSet = new Set(BEST_SELLER_SLUGS);
+  const moreProducts = ALL_PRODUCTS.filter((p) => !bestSellerSet.has(p.slug));
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-canvas font-bengali">
@@ -66,10 +68,10 @@ export default function HomePage() {
                 <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <strong className="block text-stone-900 text-[11px] sm:text-xs leading-tight">
+                <strong className="block text-stone-900 text-xs sm:text-[13px] leading-snug">
                   100% Pure & Natural
                 </strong>
-                <span className="text-stone-500 text-[9.5px] sm:text-xs leading-tight block">
+                <span className="text-stone-500 text-[11px] sm:text-xs leading-snug block">
                   Lab Tested & Certified
                 </span>
               </div>
@@ -79,10 +81,10 @@ export default function HomePage() {
                 <Truck className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <strong className="block text-stone-900 text-[11px] sm:text-xs leading-tight">
+                <strong className="block text-stone-900 text-xs sm:text-[13px] leading-snug">
                   Nationwide Delivery
                 </strong>
-                <span className="text-stone-500 text-[9.5px] sm:text-xs leading-tight block">
+                <span className="text-stone-500 text-[11px] sm:text-xs leading-snug block">
                   Cash on Delivery Available
                 </span>
               </div>
@@ -92,10 +94,10 @@ export default function HomePage() {
                 <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <strong className="block text-stone-900 text-[11px] sm:text-xs leading-tight">
+                <strong className="block text-stone-900 text-xs sm:text-[13px] leading-snug">
                   Fast Delivery
                 </strong>
-                <span className="text-stone-500 text-[9.5px] sm:text-xs leading-tight block">
+                <span className="text-stone-500 text-[11px] sm:text-xs leading-snug block">
                   Within 24-48 Hours
                 </span>
               </div>
@@ -105,10 +107,10 @@ export default function HomePage() {
                 <Award className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <strong className="block text-stone-900 text-[11px] sm:text-xs leading-tight">
+                <strong className="block text-stone-900 text-xs sm:text-[13px] leading-snug">
                   7 Days Return
                 </strong>
-                <span className="text-stone-500 text-[9.5px] sm:text-xs leading-tight block">
+                <span className="text-stone-500 text-[11px] sm:text-xs leading-snug block">
                   Hassle-Free Guarantee
                 </span>
               </div>
@@ -153,7 +155,7 @@ export default function HomePage() {
         <MobilePromoBanners />
 
         {/* ৬. ক্যাটাগরি তালিকা */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-16 w-full space-y-6 sm:space-y-8">
+        <section className="cv-auto max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-16 w-full space-y-6 sm:space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-stone-200/80">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-700 bg-brand-50 border border-brand-200/60 px-2.5 py-0.5 rounded-full mb-1.5">
@@ -193,6 +195,7 @@ export default function HomePage() {
                         alt={cat.nameBn}
                         fill
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
+                        quality={78}
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
@@ -214,37 +217,62 @@ export default function HomePage() {
         </section>
 
         {/* গ্রাহকদের সন্তুষ্টি ও মতামত (What Our Customers Say - Review Slider) */}
-        <TestimonialsSection />
+        <div className="cv-auto">
+          <TestimonialsSection />
+        </div>
 
-        {/* সম্পূর্ণ ক্যাটালগ ও সকল খাঁটি পণ্যসমূহ */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-16 w-full space-y-6 sm:space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-stone-200/80">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 rounded-full mb-1.5">
-                সম্পূর্ণ ক্যাটালগ
-              </span>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-stone-900 tracking-tight leading-snug">
-                আমাদের সকল খাঁটি পণ্যসমূহ
-              </h2>
-              <p className="text-xs sm:text-sm tracking-normal text-stone-500 font-medium leading-relaxed mt-0.5">
-                সুন্নাহ সোর্সের শতভাগ বিশুদ্ধ ও অর্গানিক খাদ্যপণ্যের সম্পূর্ণ সমাহার।
-              </p>
+        {/* আরও খাঁটি ও সুপারফুড পণ্যসমূহ (বেস্টসেলার ছাড়া বাকি পণ্য — কোনো পুনরাবৃত্তি নেই) */}
+        {moreProducts.length > 0 && (
+          <section className="cv-auto max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-16 w-full space-y-6 sm:space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-stone-200/80">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 rounded-full mb-1.5">
+                  আরও কালেকশন
+                </span>
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-stone-900 tracking-tight leading-snug">
+                  আরও খাঁটি ও প্রাকৃতিক পণ্যসমূহ
+                </h2>
+                <p className="text-xs sm:text-sm tracking-normal text-stone-500 font-medium leading-relaxed mt-0.5">
+                  অর্গানিক বীজ, প্রিমিয়াম ড্রাই ফ্রুটস ও সুন্নাহ গিফট বক্স।
+                </p>
+              </div>
+              <Link
+                href="/shop"
+                prefetch={true}
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-accent-dark transition-colors group self-start sm:self-auto"
+              >
+                <span>দোকানের সব পণ্য দেখুন</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
-            <Link
-              href="/shop"
-              prefetch={true}
-              className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-accent-dark transition-colors group self-start sm:self-auto"
-            >
-              <span>দোকানের সব পণ্য দেখুন</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {ALL_PRODUCTS.map((prod) => (
-              <ProductCard key={prod.id} product={prod} />
-            ))}
-          </div>
-        </section>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+              {moreProducts.map((prod) => (
+                <ProductCard key={prod.id} product={prod} />
+              ))}
+              <Link
+                href="/shop"
+                prefetch={true}
+                className="group col-span-1 md:col-span-1 lg:col-span-3 rounded-2xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-900 border border-brand-700/60 p-5 sm:p-8 text-white shadow-card hover:shadow-xl transition-all flex flex-col justify-between gap-5"
+              >
+                <div className="space-y-2 max-w-lg">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-accent-amber/20 text-amber-200 border border-accent-amber/40 px-2.5 py-0.5 rounded-full">
+                    সম্পূর্ণ ক্যাটালগ
+                  </span>
+                  <h3 className="text-lg sm:text-2xl lg:text-3xl font-black leading-snug">
+                    আমাদের সবগুলো খাঁটি পণ্য এক জায়গায় দেখুন
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-200/90 leading-relaxed hidden sm:block">
+                    মধু, গাওয়া ঘি, ঘানি ভাঙা তেল, মদিনার আজওয়া খেজুর, সুপারফুড ও সাশ্রয়ী কম্বো প্যাক—সারা দেশে ক্যাশ অন ডেলিভারি।
+                  </p>
+                </div>
+                <div className="inline-flex items-center justify-center sm:justify-start gap-2 bg-accent-amber group-hover:bg-accent-dark text-charcoal-900 font-extrabold text-xs sm:text-sm px-5 h-11 rounded-xl transition-colors w-full sm:w-fit">
+                  <span>সব পণ্য দেখুন</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            </div>
+          </section>
+        )}
       </main>
 
       {/* ৪. গ্লোবাল ফুটার */}

@@ -18,9 +18,9 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" 
 
 export const Footer: React.FC = () => {
   return (
-    <footer role="contentinfo" aria-label="Site Footer" className="w-full bg-white">
+    <footer role="contentinfo" aria-label="Site Footer" className="w-full bg-surface-canvas pt-6 sm:pt-10">
       {/* 1. Main Footer Body: Signature Deep Emerald Green Floating Island Card */}
-      <div className="mx-3 sm:mx-6 lg:mx-8 bg-[#0a2f22] text-stone-300 rounded-b-[28px] sm:rounded-b-[36px] border-b border-x border-emerald-800/40 shadow-sm py-10 sm:py-14 px-6 sm:px-10 lg:px-12">
+      <div className="mx-3 sm:mx-6 lg:mx-8 bg-brand-900 text-stone-300 rounded-[28px] sm:rounded-[36px] border border-brand-800/80 shadow-card py-10 sm:py-14 px-6 sm:px-10 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
             {/* Column 1: Brand */}
@@ -189,8 +189,8 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Dual-Tone Luxury Sub-Footer: Crisp Full-Width White Strip */}
-      <div className="bg-white py-5 pb-20 md:pb-6">
+      {/* 2. Dual-Tone Luxury Sub-Footer: Crisp Seamless Strip */}
+      <div className="bg-surface-canvas py-6 pb-20 md:pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-4">
           {/* Tier 1: Payment Badges Row */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
@@ -204,10 +204,11 @@ export const Footer: React.FC = () => {
               title="bKash"
             >
               <Image
-                src="/images/payments/bkash.svg"
+                src="/images/payments/bkash.webp"
                 alt="bKash"
                 width={56}
                 height={22}
+                loading="lazy"
                 className="h-4 sm:h-5 w-auto object-contain"
                 unoptimized
               />
@@ -219,10 +220,11 @@ export const Footer: React.FC = () => {
               title="Nagad"
             >
               <Image
-                src="/images/payments/nagad.svg"
+                src="/images/payments/nagad.webp"
                 alt="Nagad"
                 width={56}
                 height={22}
+                loading="lazy"
                 className="h-4 sm:h-5 w-auto object-contain"
                 unoptimized
               />
@@ -234,10 +236,11 @@ export const Footer: React.FC = () => {
               title="Rocket (DBBL)"
             >
               <Image
-                src="/images/payments/rocket.svg"
+                src="/images/payments/rocket.webp"
                 alt="Rocket"
                 width={56}
                 height={22}
+                loading="lazy"
                 className="h-4 sm:h-5 w-auto object-contain"
                 unoptimized
               />
@@ -249,10 +252,11 @@ export const Footer: React.FC = () => {
               title="Islami Bank Bangladesh Limited"
             >
               <Image
-                src="/images/payments/ibbl.svg"
+                src="/images/payments/ibbl.webp"
                 alt="Islami Bank Bangladesh Limited"
                 width={70}
                 height={22}
+                loading="lazy"
                 className="h-4 sm:h-5 w-auto object-contain"
                 unoptimized
               />
@@ -268,6 +272,7 @@ export const Footer: React.FC = () => {
                 alt="Visa"
                 width={48}
                 height={20}
+                loading="lazy"
                 className="h-3.5 sm:h-4 w-auto object-contain"
                 unoptimized
               />
@@ -283,6 +288,7 @@ export const Footer: React.FC = () => {
                 alt="Mastercard"
                 width={40}
                 height={24}
+                loading="lazy"
                 className="h-4 sm:h-5 w-auto object-contain"
                 unoptimized
               />
@@ -298,6 +304,7 @@ export const Footer: React.FC = () => {
                 alt="Cash on Delivery"
                 width={85}
                 height={22}
+                loading="lazy"
                 className="h-4 sm:h-5 w-auto object-contain"
                 unoptimized
               />
@@ -305,7 +312,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Tier 2: Copyright Bar */}
-          <div className="w-full border-t border-stone-100 pt-3 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-xs text-stone-500 text-center">
+          <div className="w-full border-t border-surface-border/70 pt-3 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 text-xs text-stone-500 text-center">
             <span>© 2026 SUNNAH SOURCE. All rights reserved.</span>
             <span className="hidden sm:inline text-stone-300">•</span>
             <Link href="/privacy" className="hover:text-emerald-700 transition-colors">

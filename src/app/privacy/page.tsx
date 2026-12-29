@@ -42,13 +42,13 @@ export default function PrivacyPolicyPage() {
   const lastUpdated = "October 22, 2026";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-charcoal-900 font-sans antialiased selection:bg-brand-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-surface-canvas text-charcoal-900 font-sans antialiased selection:bg-brand-500 selection:text-white">
       <AnnouncementBar />
       <Header />
 
       <main className="flex-1 pb-16 sm:pb-24">
         {/* Breadcrumb Navigation */}
-        <div className="border-b border-surface-border/60 bg-white/70 backdrop-blur-md sticky top-0 z-20">
+        <div className="border-b border-surface-border/60 bg-white/80">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-charcoal-500">
               <Link href="/" className="hover:text-brand-700 transition-colors flex items-center gap-1 font-medium">

@@ -30,7 +30,7 @@ import { useMobileSearchStore } from "@/store/use-mobile-search-store";
 import { CATEGORIES_DATA } from "@/lib/data/categories";
 import { ALL_PRODUCTS } from "@/lib/data/products";
 import { formatBDT, toBanglaDigits } from "@/lib/utils";
-import { createClient } from "@/lib/supabase/client";
+// Supabase client is dynamically imported only when an auth cookie exists or on logout
 import Image from "next/image";
 import { MobileNavDrawer } from "./mobile-nav-drawer";
 
@@ -127,94 +127,107 @@ export const Header: React.FC = () => {
 
   const rawWishlistCount = useWishlistStore((state) => state.items?.length ?? 0);
 
-  // Initialize and subscribe to Supabase Auth and localStorage phone session
+  // Initialize localStorage phone session immediately; lazy-load Supabase Auth only when a session cookie exists
   useEffect(() => {
     setMounted(true);
-    const supabase = createClient();
 
-    const checkAuth = async () => {
-      try {
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
+    const readLocalCustomer = (): CustomerUser | null => {
+      if (typeof window === "undefined") return null;
+      const storedPhone =
+        localStorage.getItem("sunnah_customer_phone") ||
+        localStorage.getItem("customer_phone");
+      if (!storedPhone) return null;
 
-        if (session?.user) {
-          const {
-            data: { user },
-          } = await supabase.auth.getUser();
-
-          if (user) {
-            setCurrentUser({
-              email: user.email,
-              phone: user.phone || user.user_metadata?.phone,
-              name: user.user_metadata?.full_name,
-            });
-            return;
-          }
-        }
-      } catch {
-        // Ignore network / supabase error
-      }
-
-      if (typeof window !== "undefined") {
-        const storedPhone =
-          localStorage.getItem("sunnah_customer_phone") ||
-          localStorage.getItem("customer_phone");
-        const storedProfileRaw = localStorage.getItem("sunnah_customer_profile");
-        let storedName: string | undefined = undefined;
-        if (storedProfileRaw) {
-          try {
-            const parsed = JSON.parse(storedProfileRaw);
-            storedName = parsed?.name;
-          } catch {
-            // ignore JSON parse error
-          }
-        }
-
-        if (storedPhone) {
-          setCurrentUser({
-            phone: storedPhone,
-            name: storedName,
-          });
-        } else {
-          setCurrentUser(null);
+      let storedName: string | undefined = undefined;
+      const storedProfileRaw = localStorage.getItem("sunnah_customer_profile");
+      if (storedProfileRaw) {
+        try {
+          const parsed = JSON.parse(storedProfileRaw);
+          storedName = parsed?.name;
+        } catch {
+          // ignore JSON parse error
         }
       }
+      return { phone: storedPhone, name: storedName };
     };
 
-    checkAuth();
+    const localUser = readLocalCustomer();
+    if (localUser) {
+      setCurrentUser(localUser);
+    }
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) {
-        setCurrentUser({
-          email: session.user.email,
-          phone: session.user.phone || session.user.user_metadata?.phone,
-          name: session.user.user_metadata?.full_name,
+    const hasSupabaseCookie =
+      typeof document !== "undefined" &&
+      document.cookie
+        .split(";")
+        .some((cookie) => {
+          const name = cookie.trim().split("=")[0];
+          return name.startsWith("sb-") || name.includes("auth-token");
         });
-      } else {
-        const storedPhone =
-          typeof window !== "undefined"
-            ? localStorage.getItem("sunnah_customer_phone") ||
-            localStorage.getItem("customer_phone")
-            : null;
-        if (storedPhone) {
-          setCurrentUser({ phone: storedPhone });
-        } else {
-          setCurrentUser(null);
+
+    if (!hasSupabaseCookie) {
+      return;
+    }
+
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    import("@/lib/supabase/client")
+      .then(async ({ createClient }) => {
+        if (cancelled) return;
+        const supabase = createClient();
+
+        try {
+          const {
+            data: { session },
+          } = await supabase.auth.getSession();
+
+          if (!cancelled && session?.user) {
+            const {
+              data: { user },
+            } = await supabase.auth.getUser();
+
+            if (!cancelled && user) {
+              setCurrentUser({
+                email: user.email,
+                phone: user.phone || user.user_metadata?.phone,
+                name: user.user_metadata?.full_name,
+              });
+            }
+          }
+        } catch {
+          // Ignore network / supabase error
         }
-      }
-    });
+
+        if (cancelled) return;
+        const {
+          data: { subscription },
+        } = supabase.auth.onAuthStateChange((_event, session) => {
+          if (session?.user) {
+            setCurrentUser({
+              email: session.user.email,
+              phone: session.user.phone || session.user.user_metadata?.phone,
+              name: session.user.user_metadata?.full_name,
+            });
+          } else {
+            setCurrentUser(readLocalCustomer());
+          }
+        });
+        unsubscribe = () => subscription.unsubscribe();
+      })
+      .catch(() => {
+        // Ignore dynamic import errors
+      });
 
     return () => {
-      subscription.unsubscribe();
+      cancelled = true;
+      unsubscribe?.();
     };
   }, []);
-
   // Handle Customer Logout
   const handleLogout = async () => {
     try {
+      const { createClient } = await import("@/lib/supabase/client");
       const supabase = createClient();
       await supabase.auth.signOut();
     } catch {
@@ -351,7 +364,6 @@ export const Header: React.FC = () => {
                           fill
                           sizes="44px"
                           className="object-cover group-hover:scale-105 transition-transform"
-                          unoptimized={mainImage.startsWith("/")}
                         />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -367,11 +379,11 @@ export const Header: React.FC = () => {
                     {/* Right Section: Price + Badges + Arrow Indicator */}
                     <div className="flex items-center gap-2 shrink-0">
                       {product.badge && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100/80 text-amber-900 border border-amber-200/50 shrink-0">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100/80 text-amber-900 border border-amber-200/50 shrink-0">
                           {product.badge}
                         </span>
                       )}
-                      <span className="font-mono text-xs font-black text-brand-700 shrink-0">
+                      <span className="font-sans tabular-nums text-xs font-extrabold text-brand-700 shrink-0">
                         {formatBDT(displayPrice)}
                       </span>
                       <ChevronRight className="w-4 h-4 text-brand-700 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0" />
@@ -435,7 +447,7 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-40 w-full font-bengali shadow-subtle">
       {/* 1. Main Header */}
       <div className="bg-white border-b border-surface-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 md:py-4 lg:py-5 min-h-[72px] sm:min-h-[78px] lg:min-h-[90px] flex items-center justify-between gap-3 sm:gap-4 lg:gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 min-h-[64px] sm:min-h-[68px] lg:min-h-[72px] flex items-center justify-between gap-3 sm:gap-4 lg:gap-6">
           {/* Left: Mobile Menu & Logo */}
           <div className="flex items-center gap-3 shrink-0">
             <button
@@ -471,7 +483,7 @@ export const Header: React.FC = () => {
                 height={65}
                 priority
                 unoptimized
-                className="h-11 sm:h-12 lg:h-14 w-auto min-w-[160px] sm:min-w-[180px] max-w-[220px] object-contain transition-transform group-hover:scale-105"
+                className="h-10 sm:h-11 lg:h-12 w-auto min-w-[150px] sm:min-w-[170px] max-w-[205px] object-contain transition-transform group-hover:scale-105"
               />
             </Link>
           </div>
@@ -786,13 +798,13 @@ export const Header: React.FC = () => {
         aria-label="Secondary Navigation"
         className="hidden lg:block bg-brand-900 border-b border-brand-800 text-stone-200 text-sm font-medium"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[50px] flex items-center justify-between">
-          <ul className="flex items-center gap-5 lg:gap-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 min-h-[42px] lg:min-h-[44px] flex items-center justify-between">
+          <ul className="flex items-center gap-3.5 xl:gap-6">
             {/* Offer Zone */}
             <li>
               <Link
                 href="/shop?filter=offer"
-                className="inline-flex items-center py-1.5 font-semibold text-amber-300 hover:text-amber-200 transition-colors whitespace-nowrap text-[13.5px] lg:text-sm"
+                className="inline-flex items-center py-1.5 font-semibold text-amber-300 hover:text-amber-200 transition-colors whitespace-nowrap text-[13px] xl:text-sm"
               >
                 Offer Zone
               </Link>
@@ -815,7 +827,7 @@ export const Header: React.FC = () => {
                   <Link
                     href={item.href}
                     prefetch={true}
-                    className="flex items-center gap-1.5 py-1.5 text-stone-200 hover:text-accent-amber transition-colors whitespace-nowrap text-[13.5px] lg:text-sm font-medium"
+                    className="flex items-center gap-1.5 py-1.5 text-stone-200 hover:text-accent-amber transition-colors whitespace-nowrap text-[13px] xl:text-sm font-medium"
                   >
                     <span>{item.label}</span>
                     {item.hasMegaMenu && (
@@ -842,7 +854,7 @@ export const Header: React.FC = () => {
                           </div>
                           <Link
                             href={item.href}
-                            prefetch={true}
+                            prefetch={false}
                             className="text-xs font-bold text-brand-700 hover:text-brand-800 hover:underline flex items-center gap-1 group/link"
                           >
                             <span>সব দেখুন</span>
@@ -868,7 +880,7 @@ export const Header: React.FC = () => {
                               <Link
                                 key={product.id}
                                 href={`/product/${product.slug}`}
-                                prefetch={true}
+                                prefetch={false}
                                 className="flex items-center gap-2.5 p-2 rounded-xl border border-gray-100 hover:border-brand-400 hover:bg-brand-50/40 transition-all group/item bg-white shadow-2xs"
                               >
                                 <div className="relative w-14 h-14 rounded-lg overflow-hidden border border-gray-200 shrink-0 bg-white">
@@ -878,7 +890,6 @@ export const Header: React.FC = () => {
                                     fill
                                     sizes="56px"
                                     className="object-contain p-1 group-hover/item:scale-105 transition-transform duration-300"
-                                    unoptimized={mainImage.startsWith("/")}
                                   />
                                 </div>
                                 <div className="min-w-0 flex-1">
@@ -889,11 +900,11 @@ export const Header: React.FC = () => {
                                     {defaultVariant?.displayName || product.badge || "১০০% খাঁটি"}
                                   </p>
                                   <div className="flex items-center gap-1.5 mt-1">
-                                    <span className="text-xs font-bold text-brand-700 font-mono">
+                                    <span className="text-xs font-bold text-brand-700 font-sans tabular-nums">
                                       ৳{displayPrice}
                                     </span>
                                     {hasDiscount && (
-                                      <span className="text-[10px] text-charcoal-400 line-through font-mono">
+                                      <span className="text-[11px] text-charcoal-400 line-through font-sans tabular-nums">
                                         ৳{regularPrice}
                                       </span>
                                     )}
@@ -924,7 +935,7 @@ export const Header: React.FC = () => {
             title="Call our hotline"
           >
             <PhoneCall className="w-3.5 h-3.5 text-emerald-400 group-hover:text-emerald-300 transition-colors" />
-            <span className="text-emerald-100 group-hover:text-white transition-colors">Hotline: 01914-612007</span>
+            <span className="text-emerald-100 group-hover:text-white transition-colors"><span className="hidden xl:inline">Hotline: </span>01914-612007</span>
           </a>
         </div>
       </nav>

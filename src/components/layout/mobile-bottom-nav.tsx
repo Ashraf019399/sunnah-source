@@ -29,8 +29,12 @@ export const MobileBottomNav: React.FC = () => {
 
   const displayCartCount = mounted ? cartItemCount : 0;
 
-  // Do not render bottom nav on checkout or admin flows
-  if (pathname?.startsWith("/checkout") || pathname?.startsWith("/admin")) {
+  // Do not render bottom nav on checkout, product detail (which renders StickyMobileProductBar), or admin flows
+  if (
+    pathname?.startsWith("/checkout") ||
+    pathname?.startsWith("/product/") ||
+    pathname?.startsWith("/admin")
+  ) {
     return null;
   }
 

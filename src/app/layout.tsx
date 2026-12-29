@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Hind_Siliguri } from "next/font/google";
+import { Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AuthRecoveryRedirect } from "@/components/auth/auth-recovery-redirect";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
@@ -13,6 +13,13 @@ const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind-siliguri",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -90,7 +97,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="bn">
-      <body className={`${hindSiliguri.variable} font-hind font-bengali antialiased min-h-screen flex flex-col`}>
+      <body className={`${hindSiliguri.variable} ${plusJakartaSans.variable} font-hind font-bengali antialiased min-h-screen flex flex-col`}>
         <Suspense fallback={null}>
           <FacebookPixel
             pixelId={marketingSettings.pixelId}

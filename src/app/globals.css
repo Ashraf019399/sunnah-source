@@ -10,7 +10,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 :focus-visible:not(input):not(textarea):not(select) {
@@ -25,6 +25,18 @@ textarea:focus-visible,
 select:focus,
 select:focus-visible {
   outline: none !important;
+}
+
+/* Preserve keyboard focus visibility for form fields outside custom-styled search shells */
+input:focus-visible:not([type="checkbox"]):not([type="radio"]):not(.bg-transparent),
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: 0 0 0 2px rgba(27, 77, 46, 0.22);
+}
+
+.outline-hidden {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 
 /* Custom scrollbar hiding utilities for horizontal strips */
@@ -94,5 +106,11 @@ select:focus-visible {
   /* Tier 3: Badges, Tags, Pills, Discount Indicators */
   .tier3-pill {
     border-radius: 9999px; /* rounded-full */
+  }
+
+  /* Skip layout & paint for off-screen sections until near viewport */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
   }
 }

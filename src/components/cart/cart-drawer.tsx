@@ -89,10 +89,13 @@ export const CartDrawer: React.FC = () => {
     return items.reduce((total, item) => total + item.unitPrice * item.quantity, 0);
   }, [getSubtotal, items]);
 
-  // Free delivery threshold: ৳2,000 standard Sunnah Source policy (dynamically synced if updated)
+  // Free delivery threshold: ৳2,000 standard Sunnah Source policy (fetched lazily only when drawer opens)
   const [freeThreshold, setFreeThreshold] = useState<number>(2000);
+  const thresholdFetchedRef = React.useRef(false);
 
   useEffect(() => {
+    if (!isDrawerOpen || thresholdFetchedRef.current) return;
+    thresholdFetchedRef.current = true;
     getPublicDeliverySettingsAction()
       .then((settings) => {
         if (
@@ -104,7 +107,7 @@ export const CartDrawer: React.FC = () => {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [isDrawerOpen]);
 
   const threshold = freeThreshold > 0 ? freeThreshold : 2000;
   const isQualified = subtotal >= threshold;
@@ -300,7 +303,7 @@ export const CartDrawer: React.FC = () => {
 
         {/* Footer Subtotal & Action */}
         {items.length > 0 && (
-          <div className="p-4 pb-24 lg:pb-4 border-t border-surface-border bg-surface-canvas space-y-3 shrink-0 relative z-20 pointer-events-auto">
+          <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom,0px))] lg:pb-4 border-t border-surface-border bg-surface-canvas space-y-3 shrink-0 relative z-20 pointer-events-auto">
             <div className="space-y-2">
               <div className="flex justify-between items-center text-sm font-bold">
                 <span className="text-charcoal-900">সাবটোটাল:</span>

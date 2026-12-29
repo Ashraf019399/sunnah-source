@@ -115,7 +115,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
       )}
     >
       {/* Product Image & Badges */}
-      <div className="relative aspect-square w-full bg-white overflow-hidden select-none">
+      <div className="relative aspect-square w-full bg-stone-50/50 overflow-hidden select-none">
         <Link
           href={`/product/${product.slug}`}
           prefetch={true}
@@ -128,7 +128,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
               alt={product.titleBn || product.titleEn}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              quality={95}
+              quality={78}
               className="object-contain group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
@@ -202,7 +202,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
                       setSelectedVariant(variant);
                     }}
                     className={cn(
-                      "px-2.5 py-0.5 text-[10px] font-semibold rounded-full border transition-all",
+                      "px-2.5 py-1.5 min-h-[30px] text-[11px] font-semibold rounded-full border transition-all cursor-pointer",
                       isSelected
                         ? "bg-brand-700 text-white border-brand-700 shadow-xs"
                         : "bg-surface-canvas text-charcoal-700 border-surface-border hover:border-brand-300"
@@ -221,11 +221,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
           {/* Price & Stock row: Always aligned to the baseline */}
           <div className="flex items-baseline justify-between mt-auto pt-2 border-t border-stone-200/80 gap-2">
             <div className="flex items-baseline gap-1.5">
-              <span className="font-mono font-bold text-brand-700 text-base sm:text-lg">
+              <span className="font-sans tabular-nums font-bold text-brand-700 text-base sm:text-lg">
                 {formatBDT(currentPrice)}
               </span>
               {hasDiscount && (
-                <span className="font-mono text-[11px] text-stone-400 line-through">
+                <span className="font-sans tabular-nums text-[11px] text-stone-400 line-through">
                   {formatBDT(regularPrice)}
                 </span>
               )}

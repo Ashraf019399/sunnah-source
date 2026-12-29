@@ -25,6 +25,8 @@ export function MobilePromoBanners() {
               src={promo.image}
               alt={promo.alt}
               fill
+              loading="lazy"
+              quality={78}
               draggable={false}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw"
               className="object-cover rounded-2xl transition-transform duration-300 group-hover:scale-[1.02]"

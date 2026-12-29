@@ -146,7 +146,7 @@ export function ProductDetailsContent({
   const currentImage = images[selectedImageIndex] || images[0] || "";
 
   return (
-    <div className="space-y-10 font-bengali pb-14 lg:pb-0">
+    <div className="space-y-10 font-bengali pb-24 lg:pb-0">
       {/* 1. Breadcrumb Bar */}
       <section className="bg-white border-b border-surface-border py-4 px-4 shadow-subtle">
         <div className="container mx-auto max-w-7xl">
@@ -191,7 +191,8 @@ export function ProductDetailsContent({
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   priority
-                  quality={95}
+                  fetchPriority="high"
+                  quality={82}
                   className="object-contain transition-all duration-300"
                 />
               ) : (
@@ -253,7 +254,7 @@ export function ProductDetailsContent({
                       alt={`${product.titleBn} thumbnail ${idx + 1}`}
                       fill
                       sizes="80px"
-                      quality={90}
+                      quality={70}
                       className="object-contain"
                     />
                   </button>

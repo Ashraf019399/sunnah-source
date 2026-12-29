@@ -379,7 +379,6 @@ export const MobileSearchModal: React.FC<MobileSearchModalProps> = ({
                                 fill
                                 sizes="48px"
                                 className="object-contain group-hover:scale-105 transition-transform"
-                                unoptimized={mainImage.startsWith("/")}
                               />
                             </div>
                             <div className="flex-1 min-w-0">

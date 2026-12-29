@@ -105,10 +105,10 @@ export function TestimonialsSection() {
   // Scroll count-up animation state
   const [hasAnimated, setHasAnimated] = useState(false);
   const [statValues, setStatValues] = useState({
-    stat1: "০+",
-    stat2: "০.০ / ৫.০",
-    stat3: "০.০%",
-    stat4: "০%",
+    stat1: "১০,০০০+",
+    stat2: "৪.৯ / ৫.০",
+    stat3: "৯৯.২%",
+    stat4: "১০০%",
   });
 
   // IntersectionObserver to trigger animation when entering viewport (threshold: 0.2)
@@ -177,8 +177,9 @@ export function TestimonialsSection() {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
       const rawProgress = Math.min(elapsed / duration, 1);
-      // easeOutCubic curve
-      const progress = 1 - Math.pow(1 - rawProgress, 3);
+      // easeOutCubic curve starting smoothly from 70% so SSR/visible numbers never flash zero
+      const eased = 1 - Math.pow(1 - rawProgress, 3);
+      const progress = 0.7 + 0.3 * eased;
 
       const val1 = Math.round(progress * 10000);
       const val2 = (progress * 4.9).toFixed(1);
